@@ -158,8 +158,6 @@ function logoutAdmin(){
 
       document.getElementById("password").value = "";
 
-      
-
     }
 
   );
@@ -217,18 +215,53 @@ function loadOrders(){
 
   ordersTable.innerHTML = "";
 
-  let filteredOrders = orders;
+  let dateFilteredOrders = [...orders];
+
+  const fromDate =
+    document.getElementById("fromDate").value;
+
+  const toDate =
+    document.getElementById("toDate").value;
+
+  /* ================= DATE FILTER ================= */
+
+  if(fromDate !== "" && toDate !== ""){
+
+    const from = new Date(fromDate + "T00:00:00");
+
+    const to = new Date(toDate + "T23:59:59.999");
+
+    dateFilteredOrders =
+      dateFilteredOrders.filter(order => {
+
+        const orderDate =
+          new Date(order.created_at);
+
+        return (
+          orderDate >= from &&
+          orderDate <= to
+        );
+
+      });
+
+  }
+
+  /* ================= STATUS FILTER ================= */
+
+  let filteredOrders = dateFilteredOrders;
 
   if(currentFilter !== "all"){
 
     filteredOrders =
-      orders.filter(order =>
+      dateFilteredOrders.filter(order =>
 
         order.status === currentFilter
 
       );
 
   }
+
+  /* ================= DISPLAY ORDERS ================= */
 
   filteredOrders.forEach(order => {
 
@@ -335,21 +368,23 @@ ${(() => {
 
   });
 
-  updateStats();
+  /* ================= UPDATE STATS ================= */
+
+  updateStats(dateFilteredOrders);
 
 }
 
 /* ================= UPDATE STATS ================= */
 
-function updateStats(){
+function updateStats(filteredOrders = orders){
 
   document.getElementById("totalOrders").innerText =
 
-    orders.length;
+    filteredOrders.length;
 
   document.getElementById("pendingOrders").innerText =
 
-    orders.filter(order =>
+    filteredOrders.filter(order =>
 
       order.status === "pending"
 
@@ -357,7 +392,7 @@ function updateStats(){
 
   document.getElementById("deliveredOrders").innerText =
 
-    orders.filter(order =>
+    filteredOrders.filter(order =>
 
       order.status === "delivered"
 
@@ -365,9 +400,9 @@ function updateStats(){
 
   let revenue = 0;
 
-  orders.forEach(order => {
+  filteredOrders.forEach(order => {
 
-    revenue += order.amount;
+    revenue += Number(order.amount);
 
   });
 
@@ -464,6 +499,7 @@ async function toggleOrderStatus(id){
   );
 
 }
+
 /* ================= DELETE ORDER ================= */
 
 async function deleteOrder(id){
@@ -518,8 +554,6 @@ function clearFilter(){
 
   loadOrders();
 
-  
-
 }
 
 /* ================= APPLY DATE FILTER ================= */
@@ -551,117 +585,22 @@ function applyDateFilter(){
 
   }
 
-  const filtered = orders.filter(order => {
+  /* ================= DATE VALIDATION ================= */
 
-    const orderDate =
-      new Date(order.created_at);
+  if(fromDate > toDate){
 
-    const from = new Date(fromDate);
-from.setHours(0, 0, 0, 0);
+    showPopup(
 
-const to = new Date(toDate);
-to.setHours(23, 59, 59, 999);
+      "Invalid Dates",
 
-return (
-  orderDate >= from &&
-  orderDate <= to
-);
+      "From Date cannot be greater than To Date"
 
-  });
+    );
 
-  ordersTable.innerHTML = "";
+    return;
 
-  filtered.forEach(order => {
+  }
 
-    ordersTable.innerHTML += `
-    
-      <tr>
-
-        <td>
-          #${order.id}
-        </td>
-
-        <td class="address-cell">
-          ${order.customer_name}
-        </td>
-
-        <td>
-          ${order.items}
-        </td>
-
-        <td>
-          ₹${order.amount}
-        </td>
-
-        <td class="address-cell">
-          ${order.address}
-        </td>
-
-        <td>
-
-          <span class="status ${order.status}">
-
-            ${order.status}
-
-          </span>
-
-        </td>
-
-        <td>
-  ${new Date(order.created_at).toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true
-  })}
-</td>
-
-        <td>
-
-          <button
-
-            class="action-btn ${
-              order.status === "pending"
-              ? "deliver-btn"
-              : "undeliver-btn"
-            }"
-
-            onclick="toggleOrderStatus(${order.id})"
-
-          >
-
-            ${
-              order.status === "pending"
-              ? "Delivered"
-              : "Undelivered"
-            }
-
-          </button>
-
-          <button
-
-            class="action-btn delete-btn"
-
-            onclick="deleteOrder(${order.id})"
-
-          >
-
-            Delete
-
-          </button>
-
-        </td>
-
-      </tr>
-    
-    `;
-
-  });
-
-  
+  loadOrders();
 
 }
