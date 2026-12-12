@@ -1,10 +1,12 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import pymysql
+import re
 
 app = Flask(__name__)
 
 CORS(app)
+
 
 # ================= DATABASE CONNECTION =================
 
@@ -30,18 +32,18 @@ def get_db_connection():
 
     )
 
+
 # ================= HOME ROUTE =================
 
 @app.route("/")
-
 def home():
 
     return "Backend Running Successfully 🚀🚀🚀"
 
+
 # ================= PLACE ORDER =================
 
 @app.route("/api/place-order", methods=["POST"])
-
 def place_order():
 
     try:
@@ -50,13 +52,25 @@ def place_order():
 
         customer_name = data["customer_name"]
 
-        phone = data["phone"]
+        phone = str(data["phone"]).strip()
 
         address = data["address"]
 
         items = data["items"]
 
         amount = data["amount"]
+
+        # ================= PHONE NUMBER VALIDATION =================
+
+        if not re.fullmatch(r"[6-9][0-9]{9}", phone):
+
+            return jsonify({
+
+                "success": False,
+
+                "message": "Please enter a valid 10-digit mobile number"
+
+            }), 400
 
         db = get_db_connection()
 
@@ -118,10 +132,10 @@ def place_order():
 
         })
 
+
 # ================= GET ORDERS =================
 
 @app.route("/api/orders", methods=["GET"])
-
 def get_orders():
 
     try:
@@ -156,6 +170,7 @@ def get_orders():
 
         return jsonify([])
 
+
 # ================= UPDATE STATUS =================
 
 @app.route(
@@ -165,7 +180,6 @@ def get_orders():
     methods=["PUT"]
 
 )
-
 def update_status(id):
 
     try:
@@ -216,6 +230,7 @@ def update_status(id):
 
         })
 
+
 # ================= DELETE ORDER =================
 
 @app.route(
@@ -225,7 +240,6 @@ def update_status(id):
     methods=["DELETE"]
 
 )
-
 def delete_order(id):
 
     try:
@@ -244,7 +258,7 @@ def delete_order(id):
 
             """,
 
-            (id)
+            (id,)
 
         )
 
@@ -269,6 +283,7 @@ def delete_order(id):
             "success": False
 
         })
+
 
 # ================= RUN SERVER =================
 
