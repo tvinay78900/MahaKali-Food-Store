@@ -1,4 +1,3 @@
-
 /* ================= CUSTOM POPUP ================= */
 
 function showPopup(title, message, callback = null) {
@@ -304,11 +303,11 @@ async function placeOrder() {
 
     /* ================= PHONE VALIDATION ================= */
 
-    if (phone.length < 10) {
+    if (!/^[6-9][0-9]{9}$/.test(phone)) {
 
         showPopup(
             "Invalid Phone",
-            "Please enter valid phone number"
+            "Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9"
         );
 
         return;
