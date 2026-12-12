@@ -1,371 +1,693 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta charset="UTF-8">
+    <meta
+        name="description"
+        content="MahaKali Food Store Admin Dashboard - Manage orders, track sales and analyze business performance."
+    >
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+    <title>MahaKali Admin</title>
 
-  <title>
-    MahaKali Admin
-  </title>
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="admin.css">
 
-  <link
-    rel="stylesheet"
-    href="admin.css"
-  >
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
-  <script
-    src="https://kit.fontawesome.com/4b8b03c12d.js"
-    crossorigin="anonymous"
-  ></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
 
 <body>
 
-  <!-- ================= LOGIN PAGE ================= -->
+    <!-- ================= LOGIN PAGE ================= -->
 
-  <div
-    class="login-page"
-    id="loginPage"
-  >
+    <div class="login-page" id="loginPage">
 
-    <div class="login-box">
+        <div class="login-box">
 
-      <div class="admin-logo">
+            <div class="admin-logo">
 
-        <i class="fa-solid fa-user-shield"></i>
+                <i class="fa-solid fa-user-shield"></i>
 
-        <h2>
-          MahaKali Admin
-        </h2>
+                <h2>MahaKali Admin</h2>
 
-      </div>
+            </div>
 
-      <input
-        type="text"
-        placeholder="Username"
-        id="username"
-      >
+            <input
+                type="text"
+                placeholder="Username"
+                id="username"
+                autocomplete="username"
+            >
 
-      <input
-        type="password"
-        placeholder="Password"
-        id="password"
-      >
+            <input
+                type="password"
+                placeholder="Password"
+                id="password"
+                autocomplete="current-password"
+            >
 
-      <button onclick="loginAdmin()">
+            <button onclick="loginAdmin()" type="button">
+                Log In
+            </button>
 
-        Log In
-
-      </button>
+        </div>
 
     </div>
 
-  </div>
 
-  <!-- ================= DASHBOARD ================= -->
+    <!-- ================= DASHBOARD ================= -->
 
-  <div
-    class="dashboard"
-    id="dashboard"
-  >
+    <div class="dashboard" id="dashboard">
 
-    <!-- ================= NAVBAR ================= -->
 
-    <header class="admin-navbar">
+        <!-- ================= NAVBAR ================= -->
 
-      <div class="admin-left">
+        <header class="admin-navbar">
 
-        <i class="fa-solid fa-user-shield"></i>
+            <div class="admin-left">
 
-        <h2>
-          MahaKali Admin
-        </h2>
+                <i class="fa-solid fa-user-shield"></i>
 
-      </div>
+                <h2>MahaKali Admin</h2>
 
-      <button onclick="logoutAdmin()">
+            </div>
 
-        Logout
+            <div class="admin-right">
 
-      </button>
+                <!-- Theme Toggle -->
+                <button
+                    class="theme-toggle"
+                    id="adminThemeToggle"
+                    type="button"
+                    aria-label="Switch to day mode"
+                    title="Switch Theme"
+                >
+                    <i class="fa-solid fa-sun" id="adminThemeIcon"></i>
+                </button>
 
-    </header>
+                <!-- Logout -->
+                <button
+                    class="logout-btn"
+                    onclick="logoutAdmin()"
+                    type="button"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
 
-    <!-- ================= MAIN CONTENT ================= -->
+            </div>
 
-    <div class="dashboard-content">
+        </header>
 
-      <h1>
-        Dashboard
-      </h1>
 
-      <!-- ================= FILTER ================= -->
+        <!-- ================= MAIN CONTENT ================= -->
 
-      <div class="filter-box">
+        <main class="dashboard-content">
 
-        <div>
 
-          <label>
-            From Date
-          </label>
+            <!-- ================= MAIN TABS ================= -->
 
-          <input
-            type="date"
-            id="fromDate"
-          >
+            <div class="main-tabs">
 
-        </div>
+                <button
+                    class="main-tab active"
+                    id="dashboardTab"
+                    onclick="showMainSection('dashboard')"
+                    type="button"
+                >
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </button>
 
-        <div>
+                <button
+                    class="main-tab"
+                    id="analysisTab"
+                    onclick="showMainSection('analysis')"
+                    type="button"
+                >
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Analysis
+                </button>
 
-          <label>
-            To Date
-          </label>
+            </div>
 
-          <input
-            type="date"
-            id="toDate"
-          >
 
-        </div>
+            <!-- ================= DASHBOARD SECTION ================= -->
 
-        <button onclick="applyDateFilter()">
+            <section id="dashboardSection">
 
-          Apply Filter
+                <h1>Dashboard</h1>
 
-        </button>
 
-        <button onclick="clearFilter()">
+                <!-- ================= DATE FILTER ================= -->
 
-          Clear
+                <div class="filter-box analysis-filter">
 
-        </button>
+                    <div>
 
-      </div>
+                        <label for="fromDate">From Date</label>
 
-      <!-- ================= STATS ================= -->
+                        <input
+                            type="date"
+                            id="fromDate"
+                        >
 
-      <div class="stats-container">
+                    </div>
 
-        <div class="stat-card">
+                    <div>
 
-          <i class="fa-solid fa-cart-shopping"></i>
+                        <label for="toDate">To Date</label>
 
-          <h2 id="totalOrders">
-            0
-          </h2>
+                        <input
+                            type="date"
+                            id="toDate"
+                        >
 
-          <p>
-            Total Orders
-          </p>
+                    </div>
 
-        </div>
+                    <button onclick="applyDateFilter()" type="button">
+                        Apply Filter
+                    </button>
 
-        <div class="stat-card">
+                    <button onclick="clearFilter()" type="button">
+                        Clear
+                    </button>
 
-          <i class="fa-solid fa-clock"></i>
+                </div>
 
-          <h2 id="pendingOrders">
-            0
-          </h2>
 
-          <p>
-            Pending Orders
-          </p>
+                <!-- ================= DASHBOARD STATS ================= -->
 
-        </div>
+                <div class="stats-container">
 
-        <div class="stat-card">
+                    <div class="stat-card">
 
-          <i class="fa-solid fa-truck"></i>
+                        <i class="fa-solid fa-cart-shopping"></i>
 
-          <h2 id="deliveredOrders">
-            0
-          </h2>
+                        <h2 id="totalOrders">0</h2>
 
-          <p>
-            Delivered Orders
-          </p>
+                        <p>Total Orders</p>
 
-        </div>
+                    </div>
 
-        <div class="stat-card">
 
-          <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <div class="stat-card">
 
-          <h2>
+                        <i class="fa-solid fa-clock"></i>
 
-            ₹<span id="totalRevenue">
-              0
-            </span>
+                        <h2 id="pendingOrders">0</h2>
 
-          </h2>
+                        <p>Pending Orders</p>
 
-          <p>
-            Total Revenue
-          </p>
+                    </div>
 
-        </div>
 
-      </div>
+                    <div class="stat-card">
 
-      <!-- ================= FILTER BUTTONS ================= -->
+                        <i class="fa-solid fa-truck"></i>
 
-      <div class="order-tabs">
+                        <h2 id="deliveredOrders">0</h2>
 
-        <button
-          class="active"
-          onclick="showOrders('all')"
-        >
+                        <p>Delivered Orders</p>
 
-          All Orders
+                    </div>
 
-        </button>
 
-        <button onclick="showOrders('pending')">
+                    <div class="stat-card">
 
-          Pending Orders
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
 
-        </button>
+                        <h2>
+                            ₹<span id="totalRevenue">0</span>
+                        </h2>
 
-        <button onclick="showOrders('delivered')">
+                        <p>Total Revenue</p>
 
-          Delivered Orders
+                    </div>
 
-        </button>
+                </div>
 
-      </div>
 
-      <!-- ================= TABLE ================= -->
+                <!-- ================= ORDER FILTER TABS ================= -->
 
-      <div class="table-container">
+                <div class="order-tabs">
 
-        <table>
+                    <button
+                        class="active"
+                        onclick="showOrders('all', this)"
+                        type="button"
+                    >
+                        All Orders
+                    </button>
 
-          <thead>
+                    <button
+                        onclick="showOrders('pending', this)"
+                        type="button"
+                    >
+                        Pending Orders
+                    </button>
 
-            <tr>
+                    <button
+                        onclick="showOrders('delivered', this)"
+                        type="button"
+                    >
+                        Delivered Orders
+                    </button>
 
-              <th>
-                Order ID
-              </th>
+                </div>
 
-              <th>
-                Customer
-              </th>
 
-              <th>
-                Items
-              </th>
+                <!-- ================= ORDERS TABLE ================= -->
 
-              <th>
-                Amount
-              </th>
+                <div class="table-container">
 
-              <th>
-                Address
-              </th>
+                    <table>
 
-              <th>
-                Status
-              </th>
+                        <thead>
 
-              <th>
-                Time
-              </th>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Actions</th>
+                            </tr>
 
-              <th>
-                Actions
-              </th>
+                        </thead>
 
-            </tr>
+                        <tbody id="ordersTable"></tbody>
 
-          </thead>
+                    </table>
 
-          <tbody id="ordersTable">
+                </div>
 
-          </tbody>
+            </section>
 
-        </table>
 
-      </div>
+            <!-- ================= ANALYSIS SECTION ================= -->
+
+            <section
+                id="analysisSection"
+                class="section-hidden"
+            >
+
+                <h1>Sales Analysis</h1>
+
+
+                <!-- ================= ANALYSIS DATE FILTER ================= -->
+
+                <div class="filter-box analysis-filter">
+
+                    <div>
+
+                        <label for="analysisFromDate">From Date</label>
+
+                        <input
+                            type="date"
+                            id="analysisFromDate"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <label for="analysisToDate">To Date</label>
+
+                        <input
+                            type="date"
+                            id="analysisToDate"
+                        >
+
+                    </div>
+
+                    <button onclick="applyAnalysisFilter()" type="button">
+                        Apply Filter
+                    </button>
+
+                    <button onclick="clearAnalysisFilter()" type="button">
+                        Clear
+                    </button>
+
+                </div>
+
+
+                <!-- ================= ANALYSIS KPI CARDS ================= -->
+
+                <div class="stats-container analysis-stats">
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                        <h2>
+                            ₹<span id="analysisRevenue">0</span>
+                        </h2>
+
+                        <p>Total Sales</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+
+                        <h2>
+                            ₹<span id="analysisProfit">0</span>
+                        </h2>
+
+                        <p>Gross Profit</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <h2 id="analysisOrders">0</h2>
+
+                        <p>Total Orders</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-box-open"></i>
+
+                        <h2 id="analysisItems">0</h2>
+
+                        <p>Total Items Sold</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <i class="fa-solid fa-calculator"></i>
+
+                        <h2>
+                            ₹<span id="analysisAov">0</span>
+                        </h2>
+
+                        <p>Average Order Value</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= SALES TREND ================= -->
+
+                <div class="analysis-chart-container">
+
+                    <h2>Sales Trend</h2>
+
+                    <div class="chart-box">
+
+                        <canvas id="salesTrendChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ORDER & PRODUCT CHARTS ================= -->
+
+                <div class="analysis-charts-grid">
+
+                    <div class="analysis-chart-container">
+
+                        <h2>Order Status</h2>
+
+                        <div class="chart-box">
+
+                            <canvas id="orderStatusChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-chart-container">
+
+                        <h2>Top Selling Products</h2>
+
+                        <div class="chart-box">
+
+                            <canvas id="topProductsChart"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PRODUCT REVENUE ================= -->
+
+                <div class="analysis-chart-container">
+
+                    <h2>Product-wise Revenue</h2>
+
+                    <div class="chart-box">
+
+                        <canvas id="productRevenueChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= PRODUCT PERFORMANCE ================= -->
+
+                <div class="analysis-table-section">
+
+                    <h2>Product Performance</h2>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity Sold</th>
+                                    <th>Revenue</th>
+                                    <th>Gross Profit</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="productAnalysisTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= CUSTOMER ANALYSIS ================= -->
+
+                <div class="analysis-section-block">
+
+                    <h2>Customer Analysis</h2>
+
+                    <div class="stats-container">
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <h2 id="uniqueCustomers">0</h2>
+
+                            <p>Unique Customers</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                            <h2 id="repeatCustomers">0</h2>
+
+                            <p>Repeat Customers</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-crown"></i>
+
+                            <h2 id="topCustomer">-</h2>
+
+                            <p>Top Customer</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            <h2>
+                                ₹<span id="topCustomerSpend">0</span>
+                            </h2>
+
+                            <p>Top Customer Spending</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= SALES INSIGHTS ================= -->
+
+                <div class="analysis-section-block">
+
+                    <h2>Sales Insights</h2>
+
+                    <div class="stats-container">
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-calendar-day"></i>
+
+                            <h2 id="busiestDay">-</h2>
+
+                            <p>Busiest Day</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <h2 id="busiestHour">-</h2>
+
+                            <p>Peak Order Hour</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+
+                            <h2 id="highestSalesDay">-</h2>
+
+                            <p>Highest Sales Day</p>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+
+                            <h2 id="lowestSalesDay">-</h2>
+
+                            <p>Lowest Sales Day</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 
-  </div>
 
-  <!-- ================= CUSTOM POPUP ================= -->
+    <!-- ================= LOADING OVERLAY ================= -->
 
-  <div id="loadingOverlay" class="loading-overlay">
-    <div class="spinner"></div>
-    <p>Processing...</p>
-  </div>
+    <div
+        class="loading-overlay"
+        id="loadingOverlay"
+    >
 
-  <div
-    class="popup-overlay"
-    id="popupOverlay"
-  >
+        <div class="spinner"></div>
 
-    <div class="popup-box">
-
-      <h2 id="popupTitle">
-
-        Title
-
-      </h2>
-
-      <p id="popupMessage">
-
-        Message
-
-      </p>
-
-      <div class="popup-buttons">
-
-        <button
-          class="popup-btn cancel-btn"
-          id="popupCancel"
-        >
-
-          Cancel
-
-        </button>
-
-        <button
-          class="popup-btn ok-btn"
-          id="popupOk"
-        >
-
-          OK
-
-        </button>
-
-      </div>
+        <p>Processing...</p>
 
     </div>
 
-  </div>
 
-  <!-- ================= SCRIPT ================= -->
+    <!-- ================= CUSTOM POPUP ================= -->
 
-  <script src="admin.js"></script>
+    <div
+        class="popup-overlay"
+        id="popupOverlay"
+    >
+
+        <div class="popup-box">
+
+            <h2 id="popupTitle">Title</h2>
+
+            <p id="popupMessage">Message</p>
+
+            <div class="popup-buttons">
+
+                <button
+                    class="popup-btn cancel-btn"
+                    id="popupCancel"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    class="popup-btn ok-btn"
+                    id="popupOk"
+                    type="button"
+                >
+                    OK
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="admin.js"></script>
 
 </body>
 

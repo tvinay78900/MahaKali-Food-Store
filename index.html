@@ -1,338 +1,301 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta charset="UTF-8" />
+    <!-- SEO Meta Tags -->
+    <meta
+        name="keywords"
+        content="MahaKali Food Store, MahaKaliFoodStore, MahaKali Food, MahaKaliFood, Mahakali Food, Burgers, Pizza, Drinks, Food Delivery"
+    >
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+    <meta
+        name="google-site-verification"
+        content="7_YI932youlBuvSihXMskO59GtuqOrkvbGDHT_ZO2OE"
+    >
 
-  <meta name="keywords" content="MahaKali Food Store, MahaKaliFoodStore, mahakali food store, mahaKalifoodstore, 
-  MahaKali Food, MahaKaliFood, mahakali food, mahaKalifood,
-  MahaKali , MahaKali, mahakali , mahaKali"
-  />
+    <meta
+        name="description"
+        content="Order fresh and delicious burgers, pizza, drinks, fries and more at MahaKali Food Store."
+    >
 
-  <meta 
-  name="google-site-verification" 
-  content="7_YI932youlBuvSihXMskO59GtuqOrkvbGDHT_ZO2OE" 
-  />
-  
+    <title>MahaKali Food Store</title>
 
-  <title>MahaKali Food Store</title>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
 
-  <link
-    rel="stylesheet"
-    href="style.css"
-  />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
-
-  <script
-    src="https://kit.fontawesome.com/4b8b03c12d.js"
-    crossorigin="anonymous"
-  ></script>
-
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 </head>
 
 <body>
 
-  <!-- ================= NAVBAR ================= -->
+    <!-- ================= NAVBAR ================= -->
 
-  <header class="navbar">
+    <header class="navbar">
 
-    <div class="logo">
-
-      <i class="fa-solid fa-burger"></i>
-
-      <h2>MahaKali Food Store</h2>
-
-    </div>
-
-    <nav>
-
-      <a href="#home">
-        Home
-      </a>
-
-      <a href="#menu">
-        Menu
-      </a>
-
-      <a href="#cart">
-        Order
-      </a>
-
-    </nav>
-
-  </header>
-
-  <!-- ================= HERO ================= -->
-
-  <section
-    class="hero"
-    id="home"
-  >
-
-    <div class="overlay"></div>
-
-    <div class="hero-content">
-
-      <h1>
-        Delicious Food
-        <br>
-        Delivered Fast 🚀
-      </h1>
-
-      <p>
-        Fresh Burgers, Pizza,
-        Drinks & More
-      </p>
-
-      <div class="contact">
-
-        <i class="fa-solid fa-phone"></i>
-
-        <span>
-          Contact Us : 9957643216
-        </span>
-
-      </div>
-
-      <button onclick="scrollToMenu()">
-
-        Browse Menu
-
-      </button>
-
-    </div>
-
-  </section>
-
-  <!-- ================= MENU ================= -->
-
-  <section
-    class="menu-section"
-    id="menu"
-  >
-
-    <div class="section-title">
-
-      <h2>
-        Our Menu 🍔
-      </h2>
-
-      <p>
-        Choose your favorite food
-      </p>
-
-    </div>
-
-    <div class="search-box">
-
-      <i class="fa-solid fa-magnifying-glass"></i>
-
-      <input
-        type="text"
-        placeholder="Search for burgers, pizza, drinks..."
-        id="searchInput"
-      />
-
-    </div>
-
-    <div
-      class="menu-container"
-      id="menuContainer"
-    >
-
-    </div>
-
-  </section>
-
-  <!-- ================= CART ================= -->
-
-  <section
-    class="cart-section"
-    id="cart"
-  >
-
-    <div class="section-title">
-
-      <h2>
-        Your Order 🛒
-      </h2>
-
-    </div>
-
-    <div class="cart-container">
-
-      <!-- ================= CART ITEMS ================= -->
-
-      <div
-        class="cart-items"
-        id="cartItems"
-      >
-
-        <div class="empty-cart">
-
-          <i class="fa-solid fa-cart-shopping"></i>
-
-          <h3>
-            Your Cart is Empty
-          </h3>
-
-          <p>
-            Add items from menu
-            to place an order
-          </p>
-
+        <div class="logo">
+            <i class="fa-solid fa-burger"></i>
+            <h2>MahaKali Food Store</h2>
         </div>
 
-      </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#cart">Order</a>
+        </nav>
 
-      <!-- ================= SUMMARY ================= -->
+        <!-- Theme Toggle -->
+        <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Switch to day mode"
+            title="Switch Theme"
+        >
+            <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
 
-      <div class="summary-box">
+    </header>
 
-        <h3>
-          Order Summary
-        </h3>
 
-        <div class="summary-row">
+    <!-- ================= HERO SECTION ================= -->
 
-          <span>
-            Total Items
-          </span>
+    <section class="hero" id="home">
 
-          <span id="totalItems">
-            0
-          </span>
+        <div class="overlay"></div>
 
-        </div>
+        <div class="hero-content">
 
-        <div class="summary-row total">
-
-          <span>
-            Total Amount
-          </span>
-
-          <span>
-
-            ₹<span id="totalPrice">
-              0
+            <span class="hero-tag">
+                <i class="fa-solid fa-utensils"></i>
+                WELCOME TO MAHAKALI FOOD STORE
             </span>
 
-          </span>
+            <h1>
+                Delicious Food
+                <br>
+                Delivered Fast <span>🚀</span>
+            </h1>
+
+            <p class="hero-description">
+                Fresh Burgers, Pizza, Drinks & More
+                <br>
+                Taste the happiness in every bite!
+            </p>
+
+            <!-- Contact Card -->
+            <div class="contact-card">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <div class="contact-info">
+                    <span>CONTACT US</span>
+                    <h3>9957643216</h3>
+                    <p>We're always here to serve you!</p>
+                </div>
+
+            </div>
+
+            <!-- Browse Menu Button -->
+            <button
+                class="browse-btn"
+                onclick="scrollToMenu()"
+                type="button"
+            >
+                <i class="fa-solid fa-utensils"></i>
+                Browse Our Menu
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
 
         </div>
 
-        <!-- ================= DELIVERY FORM ================= -->
+    </section>
 
-        <div class="delivery-form">
 
-          <h3>
-            Delivery Details
-          </h3>
+    <!-- ================= MENU SECTION ================= -->
 
-          <input
-            type="text"
-            id="name"
-            placeholder="Full Name"
-          />
+    <section class="menu-section" id="menu">
 
-          <input
-            type="text"
-            id="phone"
-            placeholder="Phone Number"
-          />
+        <div class="section-title">
+            <h2>Our Menu 🍔</h2>
+            <p>Choose your favorite food</p>
+        </div>
 
-          <textarea
-            id="address"
-            placeholder="Complete Delivery Address"
-          ></textarea>
+        <!-- Search Box -->
+        <div class="search-box">
 
-          <button onclick="placeOrder()">
+            <i class="fa-solid fa-magnifying-glass"></i>
 
-            Place Order
-
-          </button>
+            <input
+                type="text"
+                placeholder="Search for burgers, pizza, drinks..."
+                id="searchInput"
+            >
 
         </div>
 
-      </div>
+        <!-- Food Items (Generated by JavaScript) -->
+        <div class="menu-container" id="menuContainer"></div>
+
+    </section>
+
+
+    <!-- ================= CART SECTION ================= -->
+
+    <section class="cart-section" id="cart">
+
+        <div class="section-title">
+            <h2>Your Order 🛒</h2>
+        </div>
+
+        <div class="cart-container">
+
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+
+                <div class="empty-cart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <h3>Your Cart is Empty</h3>
+
+                    <p>
+                        Add items from menu
+                        to place an order
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Order Summary -->
+            <div class="summary-box">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span id="totalItems">0</span>
+                </div>
+
+                <div class="summary-row total">
+                    <span>Total Amount</span>
+
+                    <span>
+                        ₹<span id="totalPrice">0</span>
+                    </span>
+                </div>
+
+
+                <!-- Delivery Details -->
+                <div class="delivery-form">
+
+                    <h3>Delivery Details</h3>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter Your Name"
+                        autocomplete="name"
+                    >
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter Your Phone Number"
+                        autocomplete="tel"
+                    >
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter Your Delivery Address"
+                        autocomplete="street-address"
+                    ></textarea>
+
+                    <button onclick="placeOrder()" type="button">
+                        Place Order
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOADING OVERLAY ================= -->
+
+    <div class="loading-overlay" id="loadingOverlay">
+
+        <div class="spinner"></div>
+
+        <p>Processing your order...</p>
 
     </div>
 
-  </section>
 
-  <!-- ================= CUSTOM POPUP ================= -->
+    <!-- ================= CUSTOM POPUP ================= -->
 
-  <div id="loadingOverlay" class="loading-overlay">
+    <div class="popup-overlay" id="popupOverlay">
 
-    <div class="spinner"></div>
+        <div class="popup-box">
 
-    <p>Processing your order...</p>
+            <h2 id="popupTitle">Title</h2>
 
-  </div>
+            <p id="popupMessage">Message</p>
 
+            <div class="popup-buttons">
 
-  <div
-    class="popup-overlay"
-    id="popupOverlay"
-  >
+                <button
+                    class="popup-btn cancel-btn"
+                    id="popupCancel"
+                    type="button"
+                >
+                    Cancel
+                </button>
 
-    <div class="popup-box">
+                <button
+                    class="popup-btn ok-btn"
+                    id="popupOk"
+                    type="button"
+                >
+                    OK
+                </button>
 
-      <h2 id="popupTitle">
+            </div>
 
-        Title
-
-      </h2>
-
-      <p id="popupMessage">
-
-        Message
-
-      </p>
-
-      <div class="popup-buttons">
-
-        <button
-          class="popup-btn cancel-btn"
-          id="popupCancel"
-        >
-
-          Cancel
-
-        </button>
-
-        <button
-          class="popup-btn ok-btn"
-          id="popupOk"
-        >
-
-          OK
-
-        </button>
-
-      </div>
+        </div>
 
     </div>
 
-  </div>
 
-  <!-- ================= SCRIPT ================= -->
+    <!-- ================= JAVASCRIPT ================= -->
 
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
