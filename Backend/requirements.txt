@@ -1,5 +1,4 @@
 # Requiremtns 
-
 Flask
 Flask-Cors
 pymysql
